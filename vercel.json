@@ -4,9 +4,5 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "nextjs",
-  "outputDirectory": ".next",
-  "projectSettings": {
-    "name": "The Open Library of Somali Community",
-    "framework": "nextjs"
-  }
+  "outputDirectory": ".next"
 }
