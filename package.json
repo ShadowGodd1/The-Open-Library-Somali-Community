@@ -1,0 +1,24 @@
+{
+  "name": "the-open-library-of-somali-community",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Open Library of Somali Community - Discover, preserve, and share Somali literature and cultural heritage",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+
+    "react": "^18",
+    "react-dom": "^18",
+    "next": "14.0.4"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8",
+    "tailwindcss": "^3.3.0"
+  }
+}
