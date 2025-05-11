@@ -29,6 +29,9 @@ yarn-error.log*
 .env*.local
 .env.production
 
+# Duplicate project directory
+The-Open-Library-Somali-Community/
+
 # vercel
 .vercel
 
