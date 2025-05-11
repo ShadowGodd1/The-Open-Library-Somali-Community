@@ -70,14 +70,27 @@ export function removeTokenCookie(res) {
  * @returns {string|null} Token or null if not found
  */
 export function getTokenFromCookies(req) {
-  // For API Routes
-  if (req.cookies) {
-    return req.cookies[TOKEN_NAME];
+  // Skip during static generation
+  if (typeof window === 'undefined' && process.env.NEXT_PHASE === 'phase-production-build') {
+    return null;
   }
 
-  // For Pages
-  const cookies = parse(req.headers.cookie || '');
-  return cookies[TOKEN_NAME];
+  try {
+    // For API Routes
+    if (req.cookies) {
+      return req.cookies[TOKEN_NAME];
+    }
+
+    // For Pages
+    if (req.headers && req.headers.cookie) {
+      const cookies = parse(req.headers.cookie || '');
+      return cookies[TOKEN_NAME];
+    }
+  } catch (error) {
+    console.error('Error getting token from cookies:', error);
+  }
+
+  return null;
 }
 
 /**
@@ -87,11 +100,11 @@ export function getTokenFromCookies(req) {
  */
 export function getCurrentUser(req) {
   const token = getTokenFromCookies(req);
-  
+
   if (!token) {
     return null;
   }
-  
+
   const decodedToken = verifyToken(token);
   return decodedToken;
 }

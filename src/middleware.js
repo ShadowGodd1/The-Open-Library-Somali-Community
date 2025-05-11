@@ -120,4 +120,5 @@ export const config = {
     '/api/:path*',
     '/integrations/:path*',
   ],
+  runtime: 'nodejs',
 };
