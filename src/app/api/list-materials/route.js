@@ -1,68 +1,52 @@
 import { NextResponse } from 'next/server';
-
-// Sample data for featured materials
-const sampleMaterials = [
-  {
-    id: '1',
-    title: 'Aqoonta Iyo Afka',
-    author: 'Mohamed Farah Aidid',
-    thumbnail_url: 'https://via.placeholder.com/300x200?text=Somali+Book',
-    categories: ['Books', 'Education'],
-    description: 'A comprehensive guide to Somali language and knowledge systems.'
-  },
-  {
-    id: '2',
-    title: 'Sheekooyin Soomaaliyeed',
-    author: 'Axmed F. Cali',
-    thumbnail_url: 'https://via.placeholder.com/300x200?text=Somali+Stories',
-    categories: ['Books', 'Literature'],
-    description: 'A collection of traditional Somali stories and folklore.'
-  },
-  {
-    id: '3',
-    title: 'Taariikhda Soomaaliya',
-    author: 'Cabdiraxmaan Cabdullahi',
-    thumbnail_url: 'https://via.placeholder.com/300x200?text=Somali+History',
-    categories: ['Books', 'History'],
-    description: 'An in-depth exploration of Somali history and cultural heritage.'
-  },
-  {
-    id: '4',
-    title: 'Gabayo Soomaaliyeed',
-    author: 'Various Artists',
-    thumbnail_url: 'https://via.placeholder.com/300x200?text=Somali+Poetry',
-    categories: ['Audio', 'Poetry'],
-    description: 'A collection of traditional Somali poetry and songs.'
-  },
-  {
-    id: '5',
-    title: 'Qoraalka Af Soomaaliga',
-    author: 'Dr. Maxamed Daahir',
-    thumbnail_url: 'https://via.placeholder.com/300x200?text=Somali+Writing',
-    categories: ['Books', 'Language'],
-    description: 'A guide to Somali writing and orthography.'
-  },
-  {
-    id: '6',
-    title: 'Cilmiga Bulshada',
-    author: 'Jaamac Cumar Ciise',
-    thumbnail_url: 'https://via.placeholder.com/300x200?text=Social+Science',
-    categories: ['Research', 'Social Science'],
-    description: 'Research on Somali social structures and community dynamics.'
-  }
-];
+import dbConnect from '@/lib/mongoose';
+import Material from '@/models/Material';
 
 export async function POST(request) {
   try {
+    // Connect to the database
+    await dbConnect();
+
     // Parse the request body
     const body = await request.json();
-    const limit = body?.body?.limit || 10;
-    
-    // Return the sample materials, limited by the requested amount
+    const { limit = 10, category, searchTerm, page = 1 } = body?.body || {};
+
+    // Build query
+    const query = {};
+
+    if (category) {
+      query.categories = { $in: [new RegExp(category, 'i')] };
+    }
+
+    if (searchTerm) {
+      query.$or = [
+        { title: { $regex: searchTerm, $options: 'i' } },
+        { author: { $regex: searchTerm, $options: 'i' } },
+        { description: { $regex: searchTerm, $options: 'i' } },
+      ];
+    }
+
+    // Calculate pagination
+    const skip = (page - 1) * limit;
+
+    // Execute query
+    const materials = await Material.find(query)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    // Get total count
+    const total = await Material.countDocuments(query);
+
+    // Return the materials with pagination info
     return NextResponse.json({
       success: true,
       data: {
-        materials: sampleMaterials.slice(0, limit)
+        materials,
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit)
       }
     });
   } catch (error) {

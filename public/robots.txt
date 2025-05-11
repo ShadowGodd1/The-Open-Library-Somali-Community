@@ -2,5 +2,9 @@
 User-agent: *
 Allow: /
 
+# Disallow admin pages and API routes
+Disallow: /admin/
+Disallow: /api/
+
 # Sitemap location
 Sitemap: https://the-open-library-of-somali-community.vercel.app/sitemap.xml

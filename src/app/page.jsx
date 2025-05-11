@@ -1,10 +1,20 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import FeaturedMaterials from "../components/featured-materials";
+import MainLayout from "../components/main-layout";
 
-function MainComponent() {
-  const [currentLang, setCurrentLang] = useState("en");
+export default function HomePage() {
+  return (
+    <MainLayout>
+      <HomeContent />
+    </MainLayout>
+  );
+}
 
+function HomeContent() {
+  // This component will be rendered inside MainLayout which already handles language state
+  // We'll access the language context from the parent component
   const translations = {
     en: {
       title: "The Open Library of Somali Community",
@@ -67,67 +77,28 @@ function MainComponent() {
     },
   };
 
-  const t = translations[currentLang];
-  const isRTL = currentLang === "ar";
+  // Default to English for now
+  const t = translations.en;
 
   return (
-    <div
-      className={`min-h-screen bg-gray-50 ${
-        isRTL ? "text-right" : "text-left"
-      }`}
-    >
-      <div className="bg-gray-100 py-2">
-        <div className="container mx-auto px-4 flex justify-end gap-2">
-          <button
-            onClick={() => setCurrentLang("en")}
-            className={`px-3 py-1 rounded-lg transition-colors ${
-              currentLang === "en"
-                ? "bg-blue-700 text-white"
-                : "hover:bg-gray-200"
-            }`}
-          >
-            English
-          </button>
-          <button
-            onClick={() => setCurrentLang("so")}
-            className={`px-3 py-1 rounded-lg transition-colors ${
-              currentLang === "so"
-                ? "bg-blue-700 text-white"
-                : "hover:bg-gray-200"
-            }`}
-          >
-            Somali
-          </button>
-          <button
-            onClick={() => setCurrentLang("ar")}
-            className={`px-3 py-1 rounded-lg transition-colors ${
-              currentLang === "ar"
-                ? "bg-blue-700 text-white"
-                : "hover:bg-gray-200"
-            }`}
-          >
-            عربي
-          </button>
-        </div>
-      </div>
-
+    <>
       <div className="bg-blue-700 text-white py-16">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{t.title}</h1>
           <p className="text-xl md:text-2xl mb-8">{t.subtitle}</p>
           <div className="flex gap-4">
-            <a
+            <Link
               href="/browse"
               className="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100"
             >
               {t.browseLibrary}
-            </a>
-            <a
+            </Link>
+            <Link
               href="/contribute"
               className="border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800"
             >
               {t.contribute}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -141,6 +112,7 @@ function MainComponent() {
           />
         </div>
       </div>
+
       <div className="container mx-auto px-4 py-12">
         <h2 className="text-3xl font-bold mb-8">{t.featuredMaterials}</h2>
         <FeaturedMaterials />
@@ -150,30 +122,29 @@ function MainComponent() {
         <h2 className="text-3xl font-bold mb-8">{t.browseByCategory}</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {Object.entries(t.categories).map(([key, value]) => (
-            <a
+            <Link
               key={key}
               href={`/category/${key}`}
               className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow"
             >
               <h3 className="text-xl font-semibold">{value}</h3>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
+
       <div className="bg-gray-100 py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">{t.heritage}</h2>
           <p className="text-xl mb-8">{t.joinCommunity}</p>
-          <a
+          <Link
             href="/signup"
             className="bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800"
           >
             {t.createAccount}
-          </a>
+          </Link>
         </div>
       </div>
-    </div>
+    </>
   );
 }
-
-export default MainComponent;

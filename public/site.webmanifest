@@ -1,0 +1,43 @@
+{
+  "name": "The Open Library of Somali Community",
+  "short_name": "Somali Library",
+  "description": "A digital platform for discovering, preserving, and sharing Somali literature and cultural heritage.",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#1d4ed8",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "orientation": "portrait",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["education", "books", "culture", "reference"],
+  "screenshots": [
+    {
+      "src": "/screenshots/home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "Homepage of The Open Library of Somali Community"
+    },
+    {
+      "src": "/screenshots/browse.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "platform": "wide",
+      "label": "Browse materials in The Open Library of Somali Community"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
