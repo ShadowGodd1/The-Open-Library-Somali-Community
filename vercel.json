@@ -5,6 +5,7 @@
   "installCommand": "npm install",
   "framework": "nextjs",
   "outputDirectory": ".next",
+  "ignoreCommand": "exit 0",
   "regions": ["iad1"],
   "env": {
     "MONGODB_URI": "mongodb+srv://shadowgodd:Hi1iTLuKiPWZtbWm@somali-community-librar.8va9ean.mongodb.net/somali-library?retryWrites=true&w=majority&appName=somali-community-library",

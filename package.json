@@ -5,7 +5,8 @@
   "description": "The Open Library of Somali Community - Discover, preserve, and share Somali literature and cultural heritage",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node build.js",
+    "build:next": "next build",
     "start": "next start",
     "lint": "next lint",
     "deploy": "vercel --prod",

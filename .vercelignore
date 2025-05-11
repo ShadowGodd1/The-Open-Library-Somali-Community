@@ -1,0 +1,3 @@
+# Ignore problematic files during build
+src/app/sitemap.xml/
+src/app/api/admin/
