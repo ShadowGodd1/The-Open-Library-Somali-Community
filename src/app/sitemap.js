@@ -2,12 +2,8 @@
  * Generate a sitemap for the application
  * @returns {Promise<Object[]>} Sitemap entries
  */
-export default async function sitemap() {
+export default function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://the-open-library-of-somali-community.vercel.app';
-
-  // For static generation, we'll skip the database connection
-  // and just return the static pages
-  const materialEntries = [];
 
   // Static pages
   const staticPages = [
@@ -68,6 +64,7 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  // Combine all entries
-  return [...staticPages, ...categoryEntries, ...materialEntries];
+  // For static generation, we'll skip the database connection
+  // and just return the static pages and categories
+  return [...staticPages, ...categoryEntries];
 }

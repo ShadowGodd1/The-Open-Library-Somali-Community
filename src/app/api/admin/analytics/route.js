@@ -6,6 +6,10 @@ import Comment from '@/models/Comment';
 import Contribution from '@/models/Contribution';
 import { isAdmin } from '@/lib/auth';
 
+// Mark this route as dynamic
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function GET(request) {
   try {
     // Check if user is admin
@@ -15,18 +19,18 @@ export async function GET(request) {
         { status: 401 }
       );
     }
-    
+
     // Get time range from query params
     const { searchParams } = new URL(request.url);
     const timeRange = searchParams.get('timeRange') || 'month';
-    
+
     // Connect to the database
     await dbConnect();
-    
+
     // Calculate date ranges
     const now = new Date();
     let startDate, previousStartDate;
-    
+
     switch (timeRange) {
       case 'week':
         startDate = new Date(now);
@@ -48,22 +52,22 @@ export async function GET(request) {
         previousStartDate.setMonth(startDate.getMonth() - 1);
         break;
     }
-    
+
     // Get page views (simulated for now)
     const pageViews = Math.floor(Math.random() * 10000) + 5000;
     const previousPageViews = Math.floor(Math.random() * 10000) + 5000;
     const pageViewsChange = calculatePercentageChange(previousPageViews, pageViews);
-    
+
     // Get downloads
     const downloads = await Material.aggregate([
       { $group: { _id: null, total: { $sum: "$downloads" } } }
     ]);
     const totalDownloads = downloads.length > 0 ? downloads[0].total : 0;
-    
+
     // Simulate previous downloads
     const previousDownloads = Math.floor(totalDownloads * 0.9);
     const downloadsChange = calculatePercentageChange(previousDownloads, totalDownloads);
-    
+
     // Get new users
     const newUsers = await User.countDocuments({
       createdAt: { $gte: startDate }
@@ -72,7 +76,7 @@ export async function GET(request) {
       createdAt: { $gte: previousStartDate, $lt: startDate }
     });
     const newUsersChange = calculatePercentageChange(previousNewUsers, newUsers);
-    
+
     // Get new materials
     const newMaterials = await Material.countDocuments({
       createdAt: { $gte: startDate }
@@ -81,7 +85,7 @@ export async function GET(request) {
       createdAt: { $gte: previousStartDate, $lt: startDate }
     });
     const newMaterialsChange = calculatePercentageChange(previousNewMaterials, newMaterials);
-    
+
     // Get popular categories
     const categoriesData = await Material.aggregate([
       { $unwind: "$categories" },
@@ -89,21 +93,21 @@ export async function GET(request) {
       { $sort: { views: -1 } },
       { $limit: 5 }
     ]);
-    
+
     const totalViews = categoriesData.reduce((sum, cat) => sum + cat.views, 0);
     const popularCategories = categoriesData.map(cat => ({
       name: cat._id,
       views: cat.views,
       percentage: Math.round((cat.views / totalViews) * 100)
     }));
-    
+
     // Get user activity
     const commentsCount = await Comment.countDocuments();
     const ratingsCount = await Comment.countDocuments({ rating: { $gt: 0 } });
     const contributionsCount = await Contribution.countDocuments();
-    
+
     const maxActivityValue = Math.max(commentsCount, ratingsCount, contributionsCount, totalDownloads);
-    
+
     const userActivity = {
       comments: commentsCount,
       ratings: ratingsCount,
@@ -111,13 +115,13 @@ export async function GET(request) {
       downloads: totalDownloads,
       maxValue: maxActivityValue
     };
-    
+
     // Get top materials
     const topMaterials = await Material.find()
       .sort({ views: -1 })
       .limit(5)
       .select('title author views downloads rating');
-    
+
     return NextResponse.json({
       success: true,
       data: {

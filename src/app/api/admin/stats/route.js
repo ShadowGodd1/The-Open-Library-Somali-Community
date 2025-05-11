@@ -5,6 +5,10 @@ import User from '@/models/User';
 import Contribution from '@/models/Contribution';
 import { isAdmin } from '@/lib/auth';
 
+// Mark this route as dynamic
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function GET(request) {
   try {
     // Check if user is admin

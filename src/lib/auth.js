@@ -115,7 +115,17 @@ export function getCurrentUser(req) {
  * @returns {boolean} True if authenticated, false otherwise
  */
 export function isAuthenticated(req) {
-  return getCurrentUser(req) !== null;
+  // Skip during static generation
+  if (typeof window === 'undefined' && process.env.NEXT_PHASE === 'phase-production-build') {
+    return false;
+  }
+
+  try {
+    return getCurrentUser(req) !== null;
+  } catch (error) {
+    console.error('Error checking authentication:', error);
+    return false;
+  }
 }
 
 /**
@@ -124,6 +134,16 @@ export function isAuthenticated(req) {
  * @returns {boolean} True if admin, false otherwise
  */
 export function isAdmin(req) {
-  const user = getCurrentUser(req);
-  return user !== null && user.role === 'admin';
+  // Skip during static generation
+  if (typeof window === 'undefined' && process.env.NEXT_PHASE === 'phase-production-build') {
+    return false;
+  }
+
+  try {
+    const user = getCurrentUser(req);
+    return user !== null && user.role === 'admin';
+  } catch (error) {
+    console.error('Error checking admin status:', error);
+    return false;
+  }
 }
