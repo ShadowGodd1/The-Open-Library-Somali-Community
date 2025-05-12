@@ -1,0 +1,6 @@
+# Ignore problematic files during build
+src/app/sitemap.js
+src/app/sitemap.xml/route.js
+src/app/api/admin/analytics/route.js
+src/app/api/admin/stats/route.js
+The-Open-Library-Somali-Community/

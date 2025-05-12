@@ -11,10 +11,26 @@ export const runtime = 'nodejs';
 
 export async function GET(request) {
   try {
-    // Check if user is admin
-    if (!isAdmin(request)) {
+    // During static generation, skip auth check and database operations
+    if (process.env.NEXT_PHASE === 'phase-production-build') {
       return NextResponse.json(
-        { success: false, error: 'Unauthorized' },
+        { success: false, error: 'This endpoint is only available at runtime' },
+        { status: 403 }
+      );
+    }
+
+    // Check if user is admin
+    try {
+      if (!isAdmin(request)) {
+        return NextResponse.json(
+          { success: false, error: 'Unauthorized' },
+          { status: 401 }
+        );
+      }
+    } catch (authError) {
+      console.error('Auth error:', authError);
+      return NextResponse.json(
+        { success: false, error: 'Authentication error' },
         { status: 401 }
       );
     }
