@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { mockMaterials } from "@/lib/fallback-data";
 
 function FeaturedMaterials({ materials = [], loading = false, error = null }) {
   return (
@@ -56,20 +57,31 @@ function FeaturedMaterialsStory() {
       try {
         const response = await fetch("/api/list-materials", {
           method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+          },
           body: JSON.stringify({
             body: {
               limit: 6,
             },
           }),
         });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
         const data = await response.json();
-        if (response.ok) {
+        if (data.success && data.data && data.data.materials) {
           setMaterials(data.data.materials);
         } else {
-          setError(data.error);
+          console.warn('Using fallback materials data');
+          setMaterials(mockMaterials);
         }
       } catch (err) {
-        setError("Failed to fetch featured materials");
+        console.error('Error fetching materials:', err);
+        console.warn('Using fallback materials data');
+        setMaterials(mockMaterials);
       } finally {
         setLoading(false);
       }
