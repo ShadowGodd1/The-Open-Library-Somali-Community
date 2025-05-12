@@ -1,18 +1,13 @@
 "use client";
 import React from "react";
-import Link from "next/link";
-import FeaturedMaterials from "../components/featured-materials";
-import MainLayout from "../components/main-layout";
+import StaticHome from "./static-home";
 
 export default function HomePage() {
-  return (
-    <MainLayout>
-      <HomeContent />
-    </MainLayout>
-  );
+  return <StaticHome />;
 }
 
-function HomeContent() {
+// Keeping this for reference but not using it
+function UnusedHomeContent() {
   // This component will be rendered inside MainLayout which already handles language state
   // We'll access the language context from the parent component
   const translations = {
