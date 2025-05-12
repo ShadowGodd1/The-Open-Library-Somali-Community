@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { mockMaterials } from "@/lib/fallback-data";
+import { useData } from "./data-provider";
 
 function FeaturedMaterials({ materials = [], loading = false, error = null }) {
   return (
@@ -48,54 +48,34 @@ function FeaturedMaterials({ materials = [], loading = false, error = null }) {
 }
 
 function FeaturedMaterialsStory() {
-  const [materials, setMaterials] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { materials, loading, error, fetchMaterials } = useData();
+  const [featuredMaterials, setFeaturedMaterials] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(null);
 
   useEffect(() => {
-    async function fetchFeatured() {
+    async function loadFeaturedMaterials() {
+      setIsLoading(true);
       try {
-        const response = await fetch("/api/list-materials", {
-          method: "POST",
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            body: {
-              limit: 6,
-            },
-          }),
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        if (data.success && data.data && data.data.materials) {
-          setMaterials(data.data.materials);
-        } else {
-          console.warn('Using fallback materials data');
-          setMaterials(mockMaterials);
-        }
+        const result = await fetchMaterials({ limit: 6 });
+        setFeaturedMaterials(result.materials);
       } catch (err) {
-        console.error('Error fetching materials:', err);
-        console.warn('Using fallback materials data');
-        setMaterials(mockMaterials);
+        console.error('Error loading featured materials:', err);
+        setFetchError(err.message || 'Failed to load featured materials');
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     }
 
-    fetchFeatured();
-  }, []);
+    loadFeaturedMaterials();
+  }, [fetchMaterials]);
 
   return (
     <div className="p-6">
       <FeaturedMaterials
-        materials={materials}
-        loading={loading}
-        error={error}
+        materials={featuredMaterials}
+        loading={isLoading}
+        error={fetchError}
       />
     </div>
   );
