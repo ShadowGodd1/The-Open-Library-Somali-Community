@@ -100,11 +100,24 @@ To use Render for the API you must add:
 
 This is **not** a drop-in deployment today; treat it as a backend adapter project tracked in the roadmap.
 
-### B3. Koyeb / Fly.io / Railway / Vercel / Netlify
+### B3. Vercel static mirror (existing project)
+
+The existing Vercel project (`the-open-library-somali-community`) is connected to GitHub and auto-deploys `main`. Use these settings so it builds the Vite app rather than the old Next.js prototype:
+
+- Framework preset: **Vite**
+- Install command: `pnpm install --frozen-lockfile`
+- Build command: `pnpm build`
+- Output directory: `dist`
+- Environment variable (Production/Preview/Development): `VITE_STATIC_MODE=1`
+
+`vercel.json` in the repo declares the commands/framework; the Project Settings must also use the Vite preset and define `VITE_STATIC_MODE=1`. In static mode the app serves mirrored PDFs/images directly, links remote downloads to their source URLs, hides the `api/pdf` proxy viewer (those books open in OCR text mode and remain downloadable), and shows a notice for server-only full-text search/accounts/contributions. It is a read-only mirror; deploy the Node server (option A/C) when the dynamic API is required.
+
+### B4. Other hosts
 
 - Koyeb's free tier is reportedly no longer available to new signups (2026) and free instances have no persistent volumes; don't plan around it.
 - Fly.io and Railway no longer have a dependable always-free plan for this workload.
-- Vercel/Netlify are fine for static assets but serverless functions have ephemeral filesystems and request limits; `node:sqlite` and local caches don't persist there.
+- Cloudflare Pages uses the same static mode: build with `VITE_STATIC_MODE=1` and set the same fallback limitations.
+- Netlify is fine for static assets; serverless functions have ephemeral filesystems and request limits, so `node:sqlite` and local caches don't persist there.
 
 ## 4. Option C — Cloudflare-only free stack (future)
 

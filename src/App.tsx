@@ -34,14 +34,21 @@ import {
 import AdminView from "./views/AdminView";
 import AccountPanel, { type SyncState } from "./views/AccountPanel";
 import { collections, getCollection } from "./data/collections";
+import { IS_STATIC_DEPLOYMENT } from "./lib/deployment";
 
 const PdfViewer = lazy(() => import("./views/PdfViewer"));
 
 type ReaderMode = "pdf" | "text" | "audio" | "video" | "image";
 
+function hasReadablePdf(item: CatalogueItem): boolean {
+  if (!item.pdfUrl) return false;
+  // Static deployments have no /api/pdf proxy; large proxied PDFs remain downloadable from source.
+  return !(IS_STATIC_DEPLOYMENT && item.pdfUrl.startsWith("/api/pdf/"));
+}
+
 function readerModesFor(item: CatalogueItem): ReaderMode[] {
   const modes: ReaderMode[] = [];
-  if (item.pdfUrl) modes.push("pdf");
+  if (hasReadablePdf(item)) modes.push("pdf");
   if (item.textUrl || (item.filter !== "Cod" && item.filter !== "Sawir")) modes.push("text");
   if (item.audioUrl) modes.push("audio");
   if (item.videoUrl) modes.push("video");
@@ -51,14 +58,21 @@ function readerModesFor(item: CatalogueItem): ReaderMode[] {
 }
 
 function defaultReaderMode(item: CatalogueItem): ReaderMode {
-  if (item.pdfUrl) return "pdf";
+  if (hasReadablePdf(item)) return "pdf";
   if (item.audioUrl) return "audio";
   if (item.videoUrl) return "video";
   if (item.filter === "Sawir") return "image";
   return "text";
 }
 
-function downloadHrefFor(item: CatalogueItem): string {
+function downloadHrefFor(item: CatalogueItem): string | undefined {
+  if (IS_STATIC_DEPLOYMENT) {
+    // Static hosting (Vercel/Pages) has no download proxy: serve local mirrors
+    // directly and send remote originals straight to their source URL.
+    if (item.pdfUrl?.startsWith("/archive/pdfs/")) return item.pdfUrl;
+    if (item.imageUrl?.startsWith("/archive/images/")) return item.imageUrl;
+    return item.downloadUrl || item.audioUrl || item.videoUrl || item.sourceUrl;
+  }
   // One endpoint for every medium: sends mirrored files directly or fetches,
   // caches and attaches the full original from the source platform.
   return `/api/download/${encodeURIComponent(item.code)}`;
@@ -1312,6 +1326,13 @@ function SearchView({
       setFulltext(null);
       setFulltextLoading(false);
       setFulltextError(false);
+      return;
+    }
+    if (IS_STATIC_DEPLOYMENT) {
+      // Full-text search is served by the Node API; static mirrors do not include it.
+      setFulltext(null);
+      setFulltextLoading(false);
+      setFulltextError(true);
       return;
     }
     let cancelled = false;
