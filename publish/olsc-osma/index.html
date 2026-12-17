@@ -1,0 +1,244 @@
+﻿<!doctype html>
+<html lang="so">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OLSC Osma — type specimen · Open Library of Somali Community</title>
+    <meta
+      name="description"
+      content="OLSC Osma is the open-source brand typeface of the Open Library of Somali Community (OLSC): a monoline, unicase Latin display face with Osmanya-inspired scribal strokes."
+    />
+    <meta name="theme-color" content="#0e3a36" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: "OLSC Osma";
+        src: url("olsc-osma.woff2") format("woff2"), url("olsc-osma.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --bone: #f6f1e6;
+        --cream: #fcf9f2;
+        --ink: #161a17;
+        --teal: #0e3a36;
+        --clay: #c6532d;
+        --saffron: #e9b34b;
+        --sage: #dce7dc;
+        --muted: #575a52;
+        --line: rgba(22, 26, 23, 0.16);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bone);
+        color: var(--ink);
+        font-family: "OLSC Osma", Georgia, serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .wrap { width: min(100% - 48px, 1120px); margin-inline: auto; }
+      header.top { background: var(--teal); color: var(--cream); padding: 18px 0; }
+      header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+      .brand { font-size: 20px; text-decoration: none; letter-spacing: 0.02em; }
+      .top nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+      .top nav a { text-decoration: none; opacity: 0.9; }
+      .top nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+      .hero { padding: clamp(42px, 7vw, 88px) 0 44px; }
+      .eyebrow { margin: 0 0 14px; color: var(--clay); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+      .hero h1 { margin: 0; font-weight: 400; font-size: clamp(48px, 9vw, 112px); line-height: 0.96; letter-spacing: -0.01em; }
+      .hero h1 span { color: var(--clay); }
+      .hero .lede { max-width: 60ch; margin: 24px 0 0; color: var(--muted); font-size: clamp(17px, 1.8vw, 21px); line-height: 1.55; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 9px 16px; border: 1px solid var(--teal); border-radius: 10px; background: var(--teal); color: var(--cream); font-size: 15px; text-decoration: none; }
+      .btn:hover { background: var(--clay); border-color: var(--clay); }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(22, 26, 23, 0.35); }
+      .btn.ghost:hover { background: var(--cream); }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+      section { padding: 12px 0 32px; }
+      .panel { padding: clamp(22px, 4vw, 44px); border: 1px solid var(--line); border-radius: 20px; background: var(--cream); }
+      .panel + .panel { margin-top: 16px; }
+      .panel.dark { background: var(--teal); color: var(--cream); border-color: transparent; }
+      .panel.clay { background: var(--clay); color: var(--cream); border-color: transparent; }
+      .label { display: block; margin-bottom: 14px; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+      .dark .label, .clay .label { color: var(--saffron); }
+      .specimen + .specimen { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+      .dark .specimen + .specimen, .clay .specimen + .specimen { border-color: rgba(252, 249, 242, 0.2); }
+      .s-xl { margin: 0; font-size: clamp(34px, 6vw, 72px); line-height: 1.02; }
+      .s-lg { margin: 0; font-size: clamp(26px, 3.8vw, 44px); line-height: 1.08; }
+      .s-md { margin: 0; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.2; }
+      .s-body { margin: 0; max-width: 66ch; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65; }
+      .s-sm { margin: 0; font-size: 15px; line-height: 1.55; }
+      .accent { color: var(--clay); }
+      .dark .accent, .clay .accent { color: var(--saffron); }
+      .glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 12px; }
+      .glyph { display: grid; min-height: 68px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--bone); font-size: 30px; line-height: 1; }
+      .glyph small { display: block; margin-top: 3px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 9px; }
+      .glyph-grid { display: grid; gap: 18px; }
+      .glyph-group h3 { margin: 0 0 6px; font-weight: 400; font-size: 18px; }
+      .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+      .note { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--cream); }
+      .note h3 { margin: 0 0 6px; font-weight: 400; font-size: 22px; }
+      .note p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+      footer { margin-top: 28px; padding: 30px 0 46px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+      footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      footer a { color: var(--teal); }
+      @media (max-width: 760px) {
+        .wrap { width: min(100% - 36px, 1120px); }
+        .notes { grid-template-columns: 1fr; }
+        .glyphs { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
+        .glyph { min-height: 58px; font-size: 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html">OLSC Osma</a>
+        <nav aria-label="Specimen sections">
+          <a href="#specimen">Specimen</a>
+          <a href="#glyphs">Glyphs</a>
+          <a href="#notes">Design notes</a>
+          <a href="olsc-osma-1.0.zip" download>Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Open Library of Somali Community · Type specimen</p>
+          <h1>OLSC <span>Osma.</span></h1>
+          <p class="lede">
+            A monoline, unicase Latin display typeface drawn in the hand of the Osmanya script — leaning stems,
+            curved entry hooks and open figure-eight terminals. Made for Somali memory, free for every shelf.
+          </p>
+          <div class="actions">
+            <a class="btn" href="olsc-osma-1.0.zip" download>Download family (ZIP)</a>
+            <a class="btn ghost" href="olsc-osma.woff2" download>WOFF2</a>
+            <a class="btn ghost" href="olsc-osma.ttf" download>TrueType</a>
+            <a class="btn ghost" href="OFL.txt">SIL OFL 1.1</a>
+          </div>
+          <ul class="meta">
+            <li>Version 1.0</li>
+            <li>106 glyphs</li>
+            <li>1000 units / em</li>
+            <li>Web &amp; desktop</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="specimen">
+        <div class="wrap">
+          <div class="panel">
+            <span class="label">Specimen · Basic Latin &amp; Somali</span>
+            <div class="specimen">
+              <p class="s-xl">Afku ma dhinto <span class="accent">haddii la xafido.</span></p>
+            </div>
+            <div class="specimen">
+              <p class="s-lg">Qoraalka horay. Codku wuu raacaa.</p>
+            </div>
+            <div class="specimen">
+              <p class="s-md">Hiddaha iyo Dhaqanka Soomaaliyeed · Muqdisho 1890—1990</p>
+            </div>
+            <div class="specimen">
+              <p class="s-body">
+                Buugaag, gabayo, codad iyo sawirro — kayd furan oo u siman akhristayaasha Soomaaliya iyo qurbaha.
+                Xusuusta waa la wadaagaa.
+              </p>
+            </div>
+            <div class="specimen">
+              <p class="s-sm">ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz · 0123456789 · OLSC·SUB·00427</p>
+            </div>
+          </div>
+
+          <div class="panel dark">
+            <span class="label">On deep teal</span>
+            <p class="s-lg">Every Somali story, <span class="accent">in one open shelf.</span></p>
+            <p class="s-body" style="margin-top: 14px">Maktabadda Furan ee Soomaaliyeed — hudheelka xusuusta ee qof walba u furan.</p>
+          </div>
+
+          <div class="panel clay">
+            <span class="label">On clay</span>
+            <p class="s-lg">Ma haysaa sheeko, sawir ama cajalad?</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="glyphs">
+        <div class="wrap">
+          <div class="panel glyph-grid">
+            <div>
+              <span class="label">Character set · 106 glyphs</span>
+              <div class="glyph-group">
+                <h3>Uppercase</h3>
+                <div class="glyphs" id="glyphs-upper" aria-label="Uppercase letters"></div>
+              </div>
+            </div>
+            <div class="glyph-group">
+              <h3>Lowercase · small-cap forms</h3>
+              <div class="glyphs" id="glyphs-lower" aria-label="Lowercase letters"></div>
+            </div>
+            <div class="glyph-group">
+              <h3>Figures &amp; punctuation</h3>
+              <div class="glyphs" id="glyphs-more" aria-label="Figures and punctuation"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes">
+        <div class="wrap">
+          <span class="label">Design notes</span>
+          <div class="notes">
+            <article class="note">
+              <h3>Unicase by design</h3>
+              <p>Osmanya is unicase, so OLSC Osma is too: lowercase letters take small-cap forms drawn from the same skeleton. Headlines and running text share one voice.</p>
+            </article>
+            <article class="note">
+              <h3>Drawn, not derived</h3>
+              <p>Each glyph is a centre-line drawing expanded with rounded caps and joins: 1000 units per em, cap height 700, x-height 518, stroke 78, with a 3.4° forward lean.</p>
+            </article>
+            <article class="note">
+              <h3>Open licence</h3>
+              <p>Released under the SIL Open Font License 1.1. Reserved Font Name: OLSC Osma. Use it, embed it, study it and share it — commercially or non-commercially.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Open Library of Somali Community (OLSC) · SIL OFL 1.1</span>
+        <span><a href="README.md">Font README</a> · <a href="#specimen">Back to top</a></span>
+      </div>
+    </footer>
+
+    <script>
+      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const lower = "abcdefghijklmnopqrstuvwxyz".split("");
+      const digits = "0123456789".split("");
+      const punct = ".,:;!?'\"“”‘’–—()/&+%#@…→·•=[]{}|\\<>_^~$*".split("");
+      function fill(id, chars) {
+        const host = document.getElementById(id);
+        for (const ch of chars) {
+          const cell = document.createElement("span");
+          cell.className = "glyph";
+          const glyph = document.createElement("span");
+          glyph.textContent = ch;
+          const code = document.createElement("small");
+          code.textContent = "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+          cell.append(glyph, code);
+          host.appendChild(cell);
+        }
+      }
+      fill("glyphs-upper", upper);
+      fill("glyphs-lower", lower);
+      fill("glyphs-more", digits.concat(punct));
+    </script>
+  </body>
+</html>

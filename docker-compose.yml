@@ -1,0 +1,16 @@
+services:
+  olsc:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      OLSC_PORT: "8787"
+      OLSC_DB: /data/olsc.db
+      OLSC_CORS_ORIGIN: "${OLSC_CORS_ORIGIN:-}"
+      OLSC_MAX_UPLOAD_MB: "${OLSC_MAX_UPLOAD_MB:-25}"
+    volumes:
+      - olsc-data:/data
+    restart: unless-stopped
+
+volumes:
+  olsc-data:

@@ -1,0 +1,62 @@
+name: Feature or improvement
+description: Suggest a new feature, enhancement or design/accessibility improvement.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For large, cross-cutting or policy changes (architecture, deployment, auth, content sources, mobile framework, governance) please use the **RFC / governance proposal** template instead. Read [GOVERNANCE.md](../GOVERNANCE.md) first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the reader/contributor need, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered (optional)
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web app / reader
+        - Search / catalogue
+        - API / backend
+        - Content / corpus / curation
+        - Design / brand
+        - Accessibility / i18n / RTL
+        - Mobile future
+        - Deployment / operations
+        - Documentation / tooling
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Cost, rights, privacy or accessibility considerations
+      description: Does it affect hosting cost, open-licence rules, user data, third-party services or screen-reader/mobile use?
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Would you like to help implement this?
+      options:
+        - label: I can help with design, translation, testing or documentation.
+        - label: I can help with implementation.
+        - label: I am just suggesting the idea.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This does not add access tiers, ads/tracking, external font CDNs or fake catalogue data.
+          required: true

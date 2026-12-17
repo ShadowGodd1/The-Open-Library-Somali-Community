@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: mailto:hello@olsc.org?subject=OLSC%20security%20report
+    about: Report vulnerabilities privately — see SECURITY.md. Do not open a public issue.
+  - name: Community or conduct report (private)
+    url: mailto:hello@olsc.org?subject=OLSC%20conduct%20report
+    about: Contact the maintainers privately about conduct or sensitive community matters.

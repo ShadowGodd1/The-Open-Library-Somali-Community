@@ -1,0 +1,58 @@
+name: Content or rights issue
+description: Report incorrect metadata, a broken file/reader, a licence concern or sensitive content.
+title: "content: "
+labels: ["content", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OLSC only includes openly licensed or public-domain material. We take rights concerns seriously and may temporarily hide an item while reviewing. Read [docs/DATA_POLICY.md](../docs/DATA_POLICY.md). If this is a formal takedown request, include enough detail for us to verify and contact you.
+  - type: input
+    id: item
+    attributes:
+      label: Item code or URL
+      placeholder: e.g. WC·IMG·AC2199 or the #/item/… link
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of issue
+      options:
+        - Incorrect metadata (title, creator, date, place, description, language)
+        - Licence / rights / takedown concern
+        - Broken file, download or reader
+        - Poor scan, missing pages or OCR text problem
+        - Sensitive, harmful or offensive content
+        - Duplicate record
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong, and what should it be?
+      description: Be specific. Quote current metadata and propose corrected values where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source / evidence
+      description: Links to the original source, catalogue record, publication date, licence page or other reliable evidence.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: Only if you need a private reply (for example a rights-holder). Do not share private information you do not want stored in an issue; ask maintainers for a private channel instead.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have included the item code/link and evidence for this correction or concern.
+          required: true
+        - label: I understand maintainers may hide an item during a rights review.
+          required: true

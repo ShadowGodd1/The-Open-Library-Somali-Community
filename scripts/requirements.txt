@@ -1,0 +1,3 @@
+# Python dependencies for optional maintenance scripts:
+#   python -m pip install -r scripts/requirements.txt
+Pillow>=10.0

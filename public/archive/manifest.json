@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-12-17T15:34:05.935Z",
+  "durationSeconds": 455,
+  "totalItems": 2184,
+  "researchPapers": 350,
+  "byProvider": {
+    "Internet Archive": 236,
+    "Wikimedia Commons": 1598,
+    "OpenAlex": 350
+  },
+  "byFilter": {
+    "Qoraal": 515,
+    "Cod": 58,
+    "Sawir": 1611
+  },
+  "byTypeName": {
+    "Maqaal": 26,
+    "Buug": 139,
+    "Cod": 33,
+    "Fiidiyow": 25,
+    "Sawir": 1407,
+    "Khariidad": 204,
+    "Qoraal cilmiyeed": 350
+  },
+  "collections": [
+    {
+      "slug": "khariidadaha-soomaaliya",
+      "title": "Khariidadaha Soomaaliya",
+      "count": 40,
+      "featured": true
+    },
+    {
+      "slug": "sawirada-muqdisho",
+      "title": "Muqdisho: Sawirro",
+      "count": 36,
+      "featured": false
+    },
+    {
+      "slug": "qoraallada-soomaaliga",
+      "title": "Qoraallada Af-Soomaaliga",
+      "count": 44,
+      "featured": false
+    },
+    {
+      "slug": "codadka-soomaalida",
+      "title": "Codadka Soomaalida",
+      "count": 40,
+      "featured": false
+    },
+    {
+      "slug": "cilmi-baarista-soomaaliya",
+      "title": "Cilmi-baarista Soomaaliya",
+      "count": 44,
+      "featured": false
+    },
+    {
+      "slug": "somaliland-iyo-puntland",
+      "title": "Somaliland iyo Puntland",
+      "count": 36,
+      "featured": false
+    }
+  ],
+  "featuredAudioCode": "IA·COD·40AA88",
+  "featuredImage": "/archive/featured-collection.webp",
+  "pdfsMirrored": 102,
+  "pdfsViaProxy": 63,
+  "sources": [
+    "Internet Archive (archive.org) — explicit CC BY / CC BY-SA / CC0 / public domain items only",
+    "Wikimedia Commons — freely licensed images, maps and artwork only",
+    "OpenAlex (openalex.org) — open-access journal articles with CC / public-domain licences"
+  ],
+  "notes": "Curation rules: only explicit open licences; NC/ND licences excluded; religious tracts, extremist media, AI-generated images and unrelated keyword matches excluded. Full original files remain on the source platforms; OCR text and thumbnails are mirrored locally for reading and offline use."
+}

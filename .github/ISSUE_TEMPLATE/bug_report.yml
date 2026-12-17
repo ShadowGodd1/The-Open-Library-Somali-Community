@@ -1,0 +1,72 @@
+name: Bug report
+description: Something on the website, API or scripts is broken or behaves unexpectedly.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve OLSC. For security vulnerabilities do **not** use this form — see [SECURITY.md](../SECURITY.md). For content/licence problems, use the “Content or rights issue” template instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …#/read/…
+        2. Click …
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web app / reader
+        - Search / catalogue
+        - API / backend
+        - Archive / harvester / thumbnails
+        - Accessibility / RTL / mobile
+        - Deployment / Docker
+        - Documentation / tooling
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Device, OS, browser/app version, Node/pnpm version if relevant.
+      placeholder: Android 14 / Chrome 131; or Windows 11 / Node 24 / pnpm 10
+  - type: input
+    id: item
+    attributes:
+      label: Related item code or URL (optional)
+      placeholder: e.g. IA·TXT·E95D26 or https://…
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots, console output or logs (optional)
+      description: Remove any secrets, tokens or personal data first.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed any secrets, tokens or private data from this report.
+          required: true

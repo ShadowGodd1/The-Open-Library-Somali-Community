@@ -1,0 +1,61 @@
+name: Translation or language improvement
+description: Improve Somali, English or Arabic UI copy, RTL presentation or terminology.
+title: "i18n: "
+labels: ["i18n", "translation", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OLSC is Somali-first with English and Arabic as equal alternatives. UI copy lives in `src/i18n.ts` and `src/pagesCopy.ts`. Catalogue content keeps its original language.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Soomaali
+        - English
+        - العربية (Arabic / RTL)
+        - Multiple languages
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Screen or key
+      description: Route, UI location or i18n key if known.
+      placeholder: e.g. #/search “fulltextHeading”, or the reader toolbar
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      placeholder: Paste the current string(s) or describe the screen.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text or change
+      placeholder: Write the improved Somali/English/Arabic text. Note dialect/regional preferences if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context, screenshots or RTL notes (optional)
+      description: For Arabic, mention wrapping, direction, mirrored arrows or diacritics issues.
+  - type: checkboxes
+    id: native
+    attributes:
+      label: Language review
+      options:
+        - label: I am a fluent/native speaker of this language and can help review the change.
+        - label: I can help update the other locale(s) as well.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This change does not invent or alter catalogue facts — it is UI chrome or translation.
+          required: true

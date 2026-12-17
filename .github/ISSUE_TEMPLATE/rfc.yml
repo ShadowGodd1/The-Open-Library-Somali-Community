@@ -1,0 +1,62 @@
+name: RFC / governance proposal
+description: Propose a significant change to architecture, content policy, governance, deployment, auth or mobile.
+title: "[RFC] "
+labels: ["rfc", "governance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for decisions that affect the whole project: new content sources or exclusion rules, rights/privacy policy, breaking API/data changes, auth/moderation powers, major refactors or infrastructure, mobile framework/monorepo choices, funding or governance changes. See [GOVERNANCE.md](../GOVERNANCE.md). The comment period is at least 7 days (14 days for governance/rights).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two paragraphs describing the proposal.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / motivation
+      description: What is broken, missing or risky today? Who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Detailed proposal
+      description: How would it work? Include data model/API/UX/content-policy details where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include doing nothing and smaller alternatives.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and risks
+      description: Consider code, generated archive/data, licences/rights, privacy/security, accessibility/i18n, hosting/cost and volunteer capacity.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision requested from maintainers
+      description: What exactly should be approved, and by when?
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Principle check
+      options:
+        - label: The proposal keeps every catalogue item open (no tiers/paywalls) and respects explicit open licensing/provenance.
+          required: true
+        - label: The proposal considers zero/low-budget hosting and does not require untracked recurring costs.
+          required: true
+        - label: I have disclosed any relevant conflict of interest.
+          required: true
